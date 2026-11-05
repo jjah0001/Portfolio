@@ -287,7 +287,9 @@ window.PORTFOLIO = {
       year: "2026",
       status: "In progress",
       skills: ["C++", "Arduino", "ESP32", "Claude API", "REST APIs", "OLED UI"],
-      image: "",
+      image: "images/projects/momowo.jpg",
+      video: "videos/momowo-demo.mp4",
+      videoCaption: "Momowo demo",
       cost: {
         currency: "AUD",
         total: 20,
