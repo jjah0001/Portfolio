@@ -377,7 +377,7 @@ window.PORTFOLIO = {
       status: "Completed",
       featured: true,
       skills: ["Python", "YOLOv8", "EKF SLAM", "OpenCV", "ArUco", "Pygame", "NumPy", "A* Path Planning"],
-      image: "",
+      image: "images/projects/ece4078-penguinpi.jpg",
       video: "videos/ece4078-penguinpi-demo.mp4",
       videoCaption: "PenguinPi fruit search demonstration · ECE4078 Group 407",
       role: "Robot software & GUI development · ECE4078 Group 407",
@@ -431,6 +431,10 @@ window.PORTFOLIO = {
     {
       "id": "fyp-yanshee-rize",
       "type": "hardware",
+      "image": "images/projects/fyp-yanshee.jpg",
+      "gallery": [
+        { "src": "images/projects/fyp-yanshee-poster.jpg", "caption": "Final-year project poster" }
+      ],
       "video": "videos/fyp-yanshee-demo.mp4",
       "videoCaption": "FYP demonstration · Yanshee robot",
       "title": "End-User Robot Programming",
