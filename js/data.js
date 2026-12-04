@@ -255,24 +255,29 @@ window.PORTFOLIO = {
       id: "ratangga",
       type: "hardware",
       title: "Ratangga: LLM-Controlled Robot",
-      short: "A Raspberry Pi robot that asks Claude where to go, fusing camera, 360° LiDAR and ultrasonic data under a local 20 Hz safety layer.",
+      short: "A Raspberry Pi robot you give missions in plain words. Claude plans the route from camera and LiDAR data while a 20 Hz local layer keeps it safe.",
       category: "Robotics & AI",
       year: "2025–2026",
       status: "In progress",
       skills: ["Python", "ROS 2", "Raspberry Pi", "Claude API", "LiDAR", "Sensor Fusion", "Linux"],
       image: "images/projects/ratangga.jpg",
+      video: "videos/ratangga-demo.mp4",
+      videoCaption: "Ratangga driving itself across a carpeted room",
       details: [
-        "<strong>Ratangga</strong> is a small differential-drive robot built on a <strong>Raspberry Pi 4</strong> running <strong>ROS 2 Jazzy</strong> on Ubuntu 24.04. Its navigation decisions come from Claude: every couple of seconds it sends a camera frame and its fused distance readings to the Claude API and gets back where to go.",
-        "It combines an RPi Camera, a <strong>360° Witmotion D05 dTOF LiDAR</strong> and a front HC-SR04 ultrasonic sensor, with optional IR edge sensors to stop falls. Two DC motors are driven through an L298N motor driver.",
-        "The key design rule is that <strong>Claude never drives the motors directly</strong>. Claude returns a validated intent (speed, turn, duration, reason), and a local motion controller running at 20 Hz turns it into smooth motion. That controller owns safety: it ramps speed, slows near obstacles, steers off walls and stops before a collision whatever Claude asks for.",
-        "The robot also has a persona and memory: its identity is loaded as Claude's system prompt, and notes it makes about its surroundings are saved and recalled in later decisions."
+        "<strong>Ratangga</strong> is a small four-wheeled, skid-steer robot built on a <strong>Raspberry Pi 4</strong> running <strong>ROS 2 Jazzy</strong> on Ubuntu 24.04. You give it a mission in plain words, such as \"Find a ball\" or \"Go to the kitchen\", and <strong>Claude</strong> chooses the route from what the robot sees and measures. When the mission is done, or it is sure it can't be done, the robot says so, stops and waits for the next one without making more API calls.",
+        "It senses the room with an RPi Camera, a <strong>360° Witmotion D05 dTOF LiDAR</strong>, a front HC-SR04 ultrasonic sensor and optional IR edge sensors that stop falls. Four DC motors run from an L298N driver, one channel for each side.",
+        "The key design rule is that <strong>Claude never drives the motors directly</strong>. About every two seconds it returns a validated decision, usually a <strong>waypoint</strong> (a heading and a distance). The robot curves onto it while rolling and keeps moving while Claude thinks about the next one, so it flows along curves instead of stopping between decisions. A local motion controller running at 20 Hz owns safety: it ramps speed, slows near obstacles, steers off walls and stops before a collision whatever Claude asks for.",
+        "There are no wheel encoders, so the robot uses its <strong>LiDAR as odometry</strong>. Matching each scan against the room measures how far it really turned or drove, which lets it correct fixed turns and distances and learn how it slips and coasts on carpet and on hard floor.",
+        "It also has a persona and memory: its identity is loaded as Claude's system prompt, and notes it makes about its surroundings are saved to disk and recalled in later decisions."
       ],
       highlights: [
         "Designed a two-rate architecture: Claude decides about every 2 s, and a 20 Hz local controller handles smoothness and safety.",
-        "Fused 360° LiDAR, ultrasonic and camera data into a perception summary for each decision.",
-        "Constrained Claude's replies to a validated JSON intent schema so the robot only acts on well-formed commands.",
-        "Built ROS 2 packages for the Claude agent, motion controller, L298N motor driver and sensors, with unit tests for the core logic.",
-        "Wrote a step-by-step setup guide so a first-time user can get from a blank SD card to a robot driven by Claude."
+        "Built waypoint motion so the robot keeps rolling along curves while Claude plans its next move, instead of stop-go hops.",
+        "Used LiDAR scan matching to close the loop on turns and distances without encoders, with per-floor calibration saved across restarts and guards against losing count of whole turns.",
+        "Gave Claude the free distance ahead for every 10° turn, so it finds gaps that eight coarse 45° sectors would miss.",
+        "Added missions that can be changed while the robot runs, with a status topic and no API calls while it waits.",
+        "Constrained Claude's replies to a validated JSON schema with structured outputs, so the robot only acts on well-formed commands.",
+        "Built ROS 2 packages with unit-tested core logic, plus a first-time setup guide and tools for checking the GPIO wiring and finding the lowest working motor power."
       ],
       links: [
         { label: "GitHub", url: "https://github.com/jjah0001/LLM-Controlled-Robot" }
