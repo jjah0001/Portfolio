@@ -263,12 +263,16 @@ window.PORTFOLIO = {
       image: "images/projects/ratangga.jpg",
       video: "videos/ratangga-demo.mp4",
       videoCaption: "Ratangga driving itself across a carpeted room",
+      gallery: [
+        { src: "images/projects/ratangga-dashboard.jpg", caption: "Ratangga's laptop dashboard: the map it built as it drove, its path, and every decision Claude made" }
+      ],
       details: [
         "<strong>Ratangga</strong> is a small four-wheeled, skid-steer robot built on a <strong>Raspberry Pi 4</strong> running <strong>ROS 2 Jazzy</strong> on Ubuntu 24.04. You give it a mission in plain words, such as \"Find a ball\" or \"Go to the kitchen\", and <strong>Claude</strong> chooses the route from what the robot sees and measures. When the mission is done, or it is sure it can't be done, the robot says so, stops and waits for the next one without making more API calls.",
         "It senses the room with an RPi Camera, a <strong>360° Witmotion D05 dTOF LiDAR</strong>, a front HC-SR04 ultrasonic sensor and optional IR edge sensors that stop falls. Four DC motors run from an L298N driver, one channel for each side.",
         "The key design rule is that <strong>Claude never drives the motors directly</strong>. About every two seconds it returns a validated decision, usually a <strong>waypoint</strong> (a heading and a distance). The robot curves onto it while rolling and keeps moving while Claude thinks about the next one, so it flows along curves instead of stopping between decisions. A local motion controller running at 20 Hz owns safety: it ramps speed, slows near obstacles, steers off walls and stops before a collision whatever Claude asks for.",
         "There are no wheel encoders, so the robot uses its <strong>LiDAR as odometry</strong>. Matching each scan against the room measures how far it really turned or drove, which lets it correct fixed turns and distances and learn how it slips and coasts on carpet and on hard floor.",
-        "It also has a persona and memory: its identity is loaded as Claude's system prompt, and notes it makes about its surroundings are saved to disk and recalled in later decisions."
+        "It also has a persona and memory: its identity is loaded as Claude's system prompt, and notes it makes about its surroundings are saved to disk and recalled in later decisions.",
+        "A <strong>laptop dashboard</strong> (a ROS 2 Qt app) shows the map Ratangga builds as it drives, like a robot vacuum app, along with its camera, its sensors and every decision Claude makes. From it you can give missions, stop the robot with one button, switch floor mode and save or clear the map. The map is an occupancy grid built from the LiDAR, with scan-to-map matching to correct odometry drift."
       ],
       highlights: [
         "Designed a two-rate architecture: Claude decides about every 2 s, and a 20 Hz local controller handles smoothness and safety.",
@@ -277,6 +281,7 @@ window.PORTFOLIO = {
         "Gave Claude the free distance ahead for every 10° turn, so it finds gaps that eight coarse 45° sectors would miss.",
         "Added missions that can be changed while the robot runs, with a status topic and no API calls while it waits.",
         "Constrained Claude's replies to a validated JSON schema with structured outputs, so the robot only acts on well-formed commands.",
+        "Built a live mapping dashboard: an occupancy-grid mapper on the robot and a Qt app on the laptop that starts the robot over SSH and shuts it down cleanly when closed.",
         "Built ROS 2 packages with unit-tested core logic, plus a first-time setup guide and tools for checking the GPIO wiring and finding the lowest working motor power."
       ],
       links: [
