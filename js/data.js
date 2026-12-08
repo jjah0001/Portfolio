@@ -849,7 +849,16 @@ window.PORTFOLIO = {
         ]
       },
       { code: "SG", name: "Singapore",      note: "I lived here for three years" },
-      { code: "MY", name: "Malaysia",         note: "My grandmother came from here" },
+      { code: "MY", name: "Malaysia",         note: "My grandmother came from here",
+        regions: [
+          { code: "MY-14", name: "Kuala Lumpur" },
+          { code: "MY-10", name: "Selangor" },
+          { code: "MY-07", name: "Penang" },
+          { code: "MY-04", name: "Malacca" },
+          { code: "MY-01", name: "Johor" },
+          { code: "MY-05", name: "Negeri Sembilan" },
+        ]
+      },
       { code: "TH", name: "Thailand",          note: "" },
       { code: "KH", name: "Cambodia",          note: "Replace with a memory or highlight." },
       { code: "CN", name: "China",          note: "Replace with a memory or highlight.",
@@ -866,7 +875,19 @@ window.PORTFOLIO = {
       { code: "HK", name: "Hong Kong" },
       { code: "MO", name: "Macau" },
       { code: "TW", name: "Taiwan" },
-      { code: "JP", name: "Japan",          note: "" },
+      { code: "JP", name: "Japan",          note: "",
+        regions: [
+          { code: "JP-13", name: "Tokyo" },
+          { code: "JP-14", name: "Kanagawa" },   // Yokohama, Hakone
+          { code: "JP-27", name: "Osaka" },
+          { code: "JP-26", name: "Kyoto" },
+          { code: "JP-28", name: "Hyogo" },      // Himeji
+          { code: "JP-40", name: "Fukuoka" },
+          { code: "JP-23", name: "Aichi" },      // Nagoya
+          { code: "JP-20", name: "Nagano" },     // Nagano city, Karuizawa
+          { code: "JP-01", name: "Hokkaido" },
+        ]
+      },
       {
         code: "US", name: "United States", note: "Replace with a memory or highlight.",
         regions: [
