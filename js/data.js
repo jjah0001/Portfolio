@@ -813,7 +813,7 @@ window.PORTFOLIO = {
 
   // Travel map (Google GeoChart world map + Google Maps embed).
   //   code     → ISO country / territory code (HK, MO, TW work as their own jurisdictions)
-  //   regions  → optional list of states/provinces; clicking the country zooms in to them
+  //   regions  → optional list of states/provinces to highlight when zoomed in (every country zooms on click)
   //   mapQuery → optional search text for the Google Maps panel (defaults to name)
   //   photos   → optional, e.g. photos: ["images/travel/bali-1.jpg", { src: "images/travel/bali-2.jpg", caption: "Uluwatu" }]
   //              shown as thumbnails under the Google Map when that place is selected

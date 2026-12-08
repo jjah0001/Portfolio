@@ -27,7 +27,7 @@ python3 -m http.server 8000
 | Libraries & frameworks | `frameworks` | Grouped; same `icon` rules |
 | Awards & certifications | `recognition` | Optional `title`, `navLabel`, `items[]`. Each item has `title`, optional `kind`, `issuer`, `date`, `description`, and `link { label, url }` (HTTP/S). Plain text; missing/empty items hide section and navigation. Dated entries newest first, then undated entries. |
 | Interests | `interests` | Icon names are listed at the top of `data.js` |
-| Travel map | `travel.visited` | ISO country codes; optional `regions` (`"AU-VIC"`, `"US-CA"`) let visitors zoom into a country |
+| Travel map | `travel.visited` | ISO country codes; clicking any country zooms in on it; optional `regions` (`"AU-VIC"`, `"US-CA"`) also highlight the states or provinces you've been to |
 
 ## Adding your own photos
 

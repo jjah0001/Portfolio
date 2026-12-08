@@ -936,8 +936,12 @@
   }
 
   /* -------------------------------------------------------- travel map */
-  const geo = { ready: false, chart: null, data: null, region: 'world' };
+  const geo = { ready: false, chart: null, data: null, region: 'world', area: 'world' };
   const visited = TRAVEL.visited || [];
+  // Places too small to draw well on their own zoom out to their UN subregion
+  // (035 South-Eastern Asia, 030 Eastern Asia, 145 Western Asia), with the place still highlighted.
+  const SMALL_PLACES = { SG: '035', HK: '030', MO: '030', QA: '145', BH: '145' };
+  const hasRegions = (p) => !!(p && (p.regions || []).length);
 
   function renderTravel() {
     const regionsTotal = visited.reduce((a, p) => a + (p.regions || []).length, 0);
@@ -953,7 +957,7 @@
       const b = e.target.closest('.place');
       if (b) selectPlace(b.dataset.code, { zoom: true });
     });
-    $('#map-back').addEventListener('click', () => { geo.region = 'world'; drawGeo(); $('#map-back').hidden = true; });
+    $('#map-back').addEventListener('click', () => { geo.region = geo.area = 'world'; drawGeo(); $('#map-back').hidden = true; });
 
     if (TRAVEL.darkMap !== false) $('.gmap').classList.add('is-dark');
     if (visited[0]) selectPlace(visited[0].code, { zoom: false, lazy: true });
@@ -989,8 +993,10 @@
       const b = e.target.closest('.place-photo');
       if (b) openLightbox(photos, Number(b.dataset.k));
     };
-    if (zoom && (p.regions || []).length && geo.ready) {
+    if (zoom && geo.ready) {
       geo.region = p.code.toUpperCase();
+      // With regions listed, zoom in and show states/provinces; otherwise zoom in on the whole country.
+      geo.area = hasRegions(p) ? geo.region : (SMALL_PLACES[geo.region] || geo.region);
       drawGeo();
       $('#map-back').hidden = false;
     }
@@ -1031,11 +1037,13 @@
     data.addColumn({ type: 'string', role: 'tooltip', p: { html: true } });
 
     const isWorld = geo.region === 'world';
-    if (isWorld) {
-      visited.forEach((p) => data.addRow([p.code.toUpperCase(), 1, tip(p.name, (p.regions || []).length ? `${p.regions.length} regions · click to zoom` : p.note)]));
+    const place = isWorld ? null : visited.find((p) => p.code.toUpperCase() === geo.region);
+    const byProvince = hasRegions(place);
+    if (!byProvince) {
+      // World view, or a country zoom without regions: shade whole countries (neighbours you've been to show too).
+      visited.forEach((p) => data.addRow([p.code.toUpperCase(), 1, tip(p.name, hasRegions(p) ? `${p.regions.length} regions · click to zoom` : p.note)]));
     } else {
-      const place = visited.find((p) => p.code.toUpperCase() === geo.region) || { regions: [] };
-      (place.regions || []).forEach((r) => {
+      place.regions.forEach((r) => {
         const code = typeof r === 'string' ? r : r.code;
         const name = typeof r === 'string' ? r : r.name || r.code;
         data.addRow([code, 1, tip(name, place.name)]);
@@ -1044,8 +1052,8 @@
     geo.data = data;
 
     const options = {
-      region: isWorld ? 'world' : geo.region,
-      resolution: isWorld ? 'countries' : 'provinces',
+      region: isWorld ? 'world' : geo.area,
+      resolution: byProvince ? 'provinces' : 'countries',
       backgroundColor: 'transparent',
       datalessRegionColor: empty,
       defaultColor: accent,
@@ -1061,10 +1069,10 @@
         const sel = geo.chart.getSelection()[0];
         if (!sel || sel.row == null) return;
         const code = geo.data.getValue(sel.row, 0);
-        if (geo.region === 'world') {
+        const place = visited.find((p) => p.code.toUpperCase() === geo.region);
+        if (!hasRegions(place)) {
           selectPlace(code, { zoom: true });
         } else {
-          const place = visited.find((p) => p.code.toUpperCase() === geo.region);
           const r = (place.regions || []).find((x) => (typeof x === 'string' ? x : x.code) === code);
           const name = typeof r === 'string' ? r : (r && r.name) || code;
           setGoogleMap(`${name}, ${place.name}`, name);
@@ -1072,7 +1080,7 @@
       });
     }
     geo.chart.draw(data, options);
-    $('#map-hint').textContent = isWorld ? 'Click a highlighted country' : 'Click a highlighted region';
+    $('#map-hint').textContent = byProvince ? 'Click a highlighted region' : 'Click a highlighted country';
   }
 
   /* --------------------------------------------------------- page chrome */
