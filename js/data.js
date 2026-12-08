@@ -888,6 +888,7 @@ window.PORTFOLIO = {
           { code: "JP-01", name: "Hokkaido" },
         ]
       },
+      { code: "KR", name: "South Korea",    note: "" },
       {
         code: "US", name: "United States", note: "Replace with a memory or highlight.",
         regions: [
