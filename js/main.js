@@ -938,9 +938,6 @@
   /* -------------------------------------------------------- travel map */
   const geo = { ready: false, chart: null, data: null, region: 'world', area: 'world' };
   const visited = TRAVEL.visited || [];
-  // Places too small to draw well on their own zoom out to their UN subregion
-  // (035 South-Eastern Asia, 030 Eastern Asia, 145 Western Asia), with the place still highlighted.
-  const SMALL_PLACES = { SG: '035', HK: '030', MO: '030', QA: '145', BH: '145' };
   const hasRegions = (p) => !!(p && (p.regions || []).length);
 
   function renderTravel() {
@@ -995,8 +992,8 @@
     };
     if (zoom && geo.ready) {
       geo.region = p.code.toUpperCase();
-      // With regions listed, zoom in and show states/provinces; otherwise zoom in on the whole country.
-      geo.area = hasRegions(p) ? geo.region : (SMALL_PLACES[geo.region] || geo.region);
+      // Every country zooms in on itself: with regions listed it shows states/provinces, otherwise the whole country.
+      geo.area = geo.region;
       drawGeo();
       $('#map-back').hidden = false;
     }
